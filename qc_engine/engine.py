@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from importlib.resources import as_file, files
 from pathlib import Path
 from typing import Any
 from functools import lru_cache
@@ -111,16 +112,29 @@ CONTENT_FIELDS = [
 
 
 
-@lru_cache(maxsize=1)
-def get_schema_validator():
-    schema_path = (
+def _load_schema() -> dict[str, Any]:
+    """Load the QC JSON schema from package resources with repo-root fallback."""
+    try:
+        resource = files("qc_engine.schemas").joinpath("evidence_qc_schema_v1.0.0.json")
+        with as_file(resource) as schema_path:
+            if schema_path.is_file():
+                with open(schema_path, encoding="utf-8") as file:
+                    return json.load(file)
+    except (ModuleNotFoundError, FileNotFoundError):
+        pass
+
+    fallback_path = (
         Path(__file__).resolve().parent.parent
         / "schemas"
         / "evidence_qc_schema_v1.0.0.json"
     )
+    with open(fallback_path, encoding="utf-8") as file:
+        return json.load(file)
 
-    with open(schema_path, encoding="utf-8") as file:
-        schema = json.load(file)
+
+@lru_cache(maxsize=1)
+def get_schema_validator():
+    schema = _load_schema()
 
     Draft202012Validator.check_schema(schema)
 

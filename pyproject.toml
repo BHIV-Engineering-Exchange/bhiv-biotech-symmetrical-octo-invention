@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qc-engine"
+version = "1.0.0"
+description = "BHIV Biosimilarity & Preclinical Evidence QC Engine"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "jsonschema==4.26.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest==9.1.1",
+    'tomli>=2.0.0; python_version < "3.11"',
+]
+
+[tool.setuptools]
+packages = ["qc_engine", "qc_engine.schemas", "qc_engine.data"]
+
+[tool.setuptools.package-dir]
+qc_engine = "qc_engine"
+"qc_engine.schemas" = "schemas"
+"qc_engine.data" = "data"
+
+[tool.setuptools.package-data]
+"qc_engine.schemas" = ["*.json"]
+"qc_engine.data" = ["*.json"]
