@@ -1,0 +1,1 @@
+"""Packaged QC schema resources."""
