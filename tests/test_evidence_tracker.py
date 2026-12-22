@@ -2,6 +2,7 @@ import pytest
 from pathlib import Path
 import csv
 import json
+import os
 import subprocess
 import sys
 
@@ -69,24 +70,29 @@ def test_evidence_dataset_is_not_empty():
 
 # ---------- Output validation ----------
 
-def test_tracker_output_json_exists_after_run():
+def test_tracker_output_json_exists_after_run(tmp_path):
+    test_output = tmp_path / "sample_output.json"
+    test_env = os.environ.copy()
+    test_env["BHIV_TRACKER_OUTPUT"] = str(test_output)
+
     result = subprocess.run(
         [sys.executable, str(TRACKER)],
         input="\n",
         text=True,
         capture_output=True,
-        cwd=ROOT
+        cwd=ROOT,
+        env=test_env
     )
 
     assert result.returncode == 0
-    assert OUTPUT_FILE.exists()
+    assert test_output.exists()
 
 
 def test_output_json_is_valid():
     if not OUTPUT_FILE.exists():
         pytest.skip("Output JSON has not been generated yet")
 
-    with open(OUTPUT_FILE, encoding="utf-8") as f:
+    with open(OUTPUT_FILE, encoding="utf-8-sig") as f:
         data = json.load(f)
 
     assert isinstance(data, dict)

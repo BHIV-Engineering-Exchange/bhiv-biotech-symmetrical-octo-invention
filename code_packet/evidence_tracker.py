@@ -1,5 +1,6 @@
 import csv
 import json
+import os
 from pathlib import Path
 
 
@@ -19,7 +20,7 @@ EVIDENCE_FILE = FRAMEWORK_DIR / "evidence_map.csv"
 CLAIM_FILE = FRAMEWORK_DIR / "claim_traceability.csv"
 CONTRADICTION_FILE = FRAMEWORK_DIR / "contradiction_register.csv"
 
-OUTPUT_FILE = BASE_DIR / "sample_implementation" / "sample_output.json"
+OUTPUT_FILE = Path(os.environ.get("BHIV_TRACKER_OUTPUT", str(BASE_DIR / "sample_implementation" / "sample_output.json")))
 
 
 def load_csv(file_path):

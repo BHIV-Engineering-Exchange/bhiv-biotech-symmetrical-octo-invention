@@ -286,7 +286,7 @@ def main():
     # Example search
     # -----------------------------------------------------
 
-    candidate = "Candidate-B"
+    candidate = "Candidate-Bio-B"
 
     search_results = search_product(records, candidate)
 
