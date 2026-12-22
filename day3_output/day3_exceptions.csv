@@ -1,0 +1,2 @@
+﻿exception_type,record_id,source_id,severity,details,handling
+SCHEMA_VALIDATION_FAILURE,EV-008,SRC-001,REVIEW,"evidence_category: 'UNSUPPORTED_CLAIM' is not one of ['TRADITIONAL_KNOWLEDGE', 'IN_VITRO', 'IN_VIVO', 'HUMAN_OBSERVATIONAL', 'HUMAN_RANDOMIZED', 'SYSTEMATIC_REVIEW', 'META_ANALYSIS', 'METHODOLOGY', 'OTHER']",Retain as an explicitly labelled negative test record; do not treat as accepted evidence.

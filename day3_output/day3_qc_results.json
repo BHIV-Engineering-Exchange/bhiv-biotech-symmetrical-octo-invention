@@ -1,0 +1,307 @@
+{
+  "integration": "BHIV Pharmaceutical Evidence Quality Integration",
+  "version": "1.1.0",
+  "purpose": "Evidence traceability and domain-specific documentation quality review",
+  "scientific_conclusion": null,
+  "record_counts": {
+    "evidence": 8,
+    "sources": 7,
+    "claims": 8,
+    "contradictions": 3
+  },
+  "framework_schema_validation": {
+    "valid_records": 7,
+    "invalid_records": 1,
+    "results": [
+      {
+        "evidence_id": "EV-001",
+        "source_id": "SRC-001",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "evidence_id": "EV-002",
+        "source_id": "SRC-002",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "evidence_id": "EV-003",
+        "source_id": "SRC-003",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "evidence_id": "EV-004",
+        "source_id": "SRC-004",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "evidence_id": "EV-005",
+        "source_id": "SRC-005",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "evidence_id": "EV-006",
+        "source_id": "SRC-006",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "evidence_id": "EV-007",
+        "source_id": "SRC-007",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "evidence_id": "EV-008",
+        "source_id": "SRC-001",
+        "valid": false,
+        "errors": [
+          "evidence_category: 'UNSUPPORTED_CLAIM' is not one of ['TRADITIONAL_KNOWLEDGE', 'IN_VITRO', 'IN_VIVO', 'HUMAN_OBSERVATIONAL', 'HUMAN_RANDOMIZED', 'SYSTEMATIC_REVIEW', 'META_ANALYSIS', 'METHODOLOGY', 'OTHER']"
+        ]
+      }
+    ]
+  },
+  "traceability": {
+    "issue_count": 0,
+    "issues": []
+  },
+  "qc_engine_compatibility": {
+    "compatible_records": 0,
+    "records_requiring_review": 8,
+    "scope": "Readiness check only. Literature framework records are not automatically treated as experimental QC records.",
+    "results": [
+      {
+        "evidence_id": "EV-001",
+        "qc_engine_compatible": false,
+        "missing_qc_fields": [
+          "schema_version",
+          "study_id",
+          "protocol_reference",
+          "sample_identification",
+          "control_identification",
+          "experimental_conditions",
+          "measurement_method",
+          "method_validation_status",
+          "raw_data_availability",
+          "missing_data",
+          "deviations",
+          "statistical_reporting",
+          "reproducibility",
+          "synthetic_data_declaration",
+          "reviewer_status",
+          "evidence_quality",
+          "final_review_status"
+        ],
+        "review_required": true
+      },
+      {
+        "evidence_id": "EV-002",
+        "qc_engine_compatible": false,
+        "missing_qc_fields": [
+          "schema_version",
+          "study_id",
+          "protocol_reference",
+          "sample_identification",
+          "control_identification",
+          "experimental_conditions",
+          "measurement_method",
+          "method_validation_status",
+          "raw_data_availability",
+          "missing_data",
+          "deviations",
+          "statistical_reporting",
+          "reproducibility",
+          "synthetic_data_declaration",
+          "reviewer_status",
+          "evidence_quality",
+          "final_review_status"
+        ],
+        "review_required": true
+      },
+      {
+        "evidence_id": "EV-003",
+        "qc_engine_compatible": false,
+        "missing_qc_fields": [
+          "schema_version",
+          "study_id",
+          "protocol_reference",
+          "sample_identification",
+          "control_identification",
+          "experimental_conditions",
+          "measurement_method",
+          "method_validation_status",
+          "raw_data_availability",
+          "missing_data",
+          "deviations",
+          "statistical_reporting",
+          "reproducibility",
+          "synthetic_data_declaration",
+          "reviewer_status",
+          "evidence_quality",
+          "final_review_status"
+        ],
+        "review_required": true
+      },
+      {
+        "evidence_id": "EV-004",
+        "qc_engine_compatible": false,
+        "missing_qc_fields": [
+          "schema_version",
+          "study_id",
+          "protocol_reference",
+          "sample_identification",
+          "control_identification",
+          "experimental_conditions",
+          "measurement_method",
+          "method_validation_status",
+          "raw_data_availability",
+          "missing_data",
+          "deviations",
+          "statistical_reporting",
+          "reproducibility",
+          "synthetic_data_declaration",
+          "reviewer_status",
+          "evidence_quality",
+          "final_review_status"
+        ],
+        "review_required": true
+      },
+      {
+        "evidence_id": "EV-005",
+        "qc_engine_compatible": false,
+        "missing_qc_fields": [
+          "schema_version",
+          "study_id",
+          "protocol_reference",
+          "sample_identification",
+          "control_identification",
+          "experimental_conditions",
+          "measurement_method",
+          "method_validation_status",
+          "raw_data_availability",
+          "missing_data",
+          "deviations",
+          "statistical_reporting",
+          "reproducibility",
+          "synthetic_data_declaration",
+          "reviewer_status",
+          "evidence_quality",
+          "final_review_status"
+        ],
+        "review_required": true
+      },
+      {
+        "evidence_id": "EV-006",
+        "qc_engine_compatible": false,
+        "missing_qc_fields": [
+          "schema_version",
+          "study_id",
+          "protocol_reference",
+          "sample_identification",
+          "control_identification",
+          "experimental_conditions",
+          "measurement_method",
+          "method_validation_status",
+          "raw_data_availability",
+          "missing_data",
+          "deviations",
+          "statistical_reporting",
+          "reproducibility",
+          "synthetic_data_declaration",
+          "reviewer_status",
+          "evidence_quality",
+          "final_review_status"
+        ],
+        "review_required": true
+      },
+      {
+        "evidence_id": "EV-007",
+        "qc_engine_compatible": false,
+        "missing_qc_fields": [
+          "schema_version",
+          "study_id",
+          "protocol_reference",
+          "sample_identification",
+          "control_identification",
+          "experimental_conditions",
+          "measurement_method",
+          "method_validation_status",
+          "raw_data_availability",
+          "missing_data",
+          "deviations",
+          "statistical_reporting",
+          "reproducibility",
+          "synthetic_data_declaration",
+          "reviewer_status",
+          "evidence_quality",
+          "final_review_status"
+        ],
+        "review_required": true
+      },
+      {
+        "evidence_id": "EV-008",
+        "qc_engine_compatible": false,
+        "missing_qc_fields": [
+          "schema_version",
+          "study_id",
+          "protocol_reference",
+          "sample_identification",
+          "control_identification",
+          "experimental_conditions",
+          "measurement_method",
+          "method_validation_status",
+          "raw_data_availability",
+          "missing_data",
+          "deviations",
+          "statistical_reporting",
+          "reproducibility",
+          "synthetic_data_declaration",
+          "reviewer_status",
+          "evidence_quality",
+          "final_review_status"
+        ],
+        "review_required": true
+      }
+    ]
+  },
+  "biosimilarity_validation": {
+    "record_count": 0,
+    "complete_records": 0,
+    "incomplete_records": 0,
+    "human_review_required": 0,
+    "scientific_conclusion": null,
+    "biosimilarity_determined": false,
+    "results": []
+  },
+  "formulation_stability_validation": {
+    "record_count": 0,
+    "complete_count": 0,
+    "incomplete_count": 0,
+    "human_review_required_count": 0,
+    "scientific_conclusion": null,
+    "quality_or_stability_determined": false,
+    "results": []
+  },
+  "evidence_routing": {
+    "literature_records": 8,
+    "biosimilarity_records": 0,
+    "formulation_stability_records": 0,
+    "literature_only_records": 8
+  },
+  "domain_rule_scope": {
+    "biosimilarity": "Documentation completeness only",
+    "formulation": "Documentation completeness only",
+    "stability": "Documentation completeness only",
+    "acceptance_limits_invented": false,
+    "scientific_conclusions_automated": false
+  },
+  "data_integrity": {
+    "original_ids_preserved": true,
+    "source_provenance_preserved": true,
+    "contradictions_automatically_resolved": false
+  }
+}
