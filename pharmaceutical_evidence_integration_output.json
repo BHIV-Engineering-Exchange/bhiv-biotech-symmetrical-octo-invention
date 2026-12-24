@@ -287,10 +287,15 @@
     "results": []
   },
   "evidence_routing": {
-    "literature_records": 8,
+    "literature_records": 6,
+    "literature_only_records": 6,
+    "scientific_literature_records": 6,
+    "methodology_records": 1,
+    "negative_test_fixture_records": 1,
+    "unclassified_non_domain_records": 0,
+    "non_domain_records": 8,
     "biosimilarity_records": 0,
-    "formulation_stability_records": 0,
-    "literature_only_records": 8
+    "formulation_stability_records": 0
   },
   "domain_rule_scope": {
     "biosimilarity": "Documentation completeness only",
