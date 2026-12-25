@@ -1,4 +1,4 @@
-﻿"""Regression tests for the Day 3 evidence QC delivery."""
+"""Regression tests for the Day 3 evidence QC delivery."""
 
 from datetime import datetime
 
@@ -104,11 +104,8 @@ def test_day3_integration_does_not_claim_scientific_conclusion():
     assert integration["data_integrity"]["source_provenance_preserved"] is True
     assert integration["data_integrity"]["contradictions_automatically_resolved"] is False
 
-
-def test_day3_outputs_are_generated():
-    run_day3()
-
-    from day3_qc_delivery import OUTPUT_DIR
+def test_day3_outputs_are_generated(tmp_path):
+    run_day3(tmp_path)
 
     expected = [
         "day3_qc_results.json",
@@ -117,17 +114,17 @@ def test_day3_outputs_are_generated():
         "DAY_3_QC_REPORT.md",
         "DAY_3_HANDOVER_FOR_AMAN.md",
     ]
-    assert all((OUTPUT_DIR / name).is_file() for name in expected)
+    assert all((tmp_path / name).is_file() for name in expected)
 
 
-def test_generated_outputs_document_integration_gaps():
-    run_day3()
+def test_generated_outputs_document_integration_gaps(tmp_path):
+    run_day3(tmp_path)
 
-    from day3_qc_delivery import OUTPUT_DIR
-
-    report = (OUTPUT_DIR / "DAY_3_QC_REPORT.md").read_text(encoding="utf-8")
+    report = (tmp_path / "DAY_3_QC_REPORT.md").read_text(
+        encoding="utf-8"
+    )
     handover = (
-        OUTPUT_DIR / "DAY_3_HANDOVER_FOR_AMAN.md"
+        tmp_path / "DAY_3_HANDOVER_FOR_AMAN.md"
     ).read_text(encoding="utf-8")
 
     assert "Integration gaps" in report

@@ -222,7 +222,11 @@ The current dataset is literature-focused. Domain validators perform documentati
 
 ## Evidence routing
 
-- Literature records: {routing["literature_records"]}
+- Scientific literature records: {routing["scientific_literature_records"]}
+- Methodology records: {routing["methodology_records"]}
+- Negative test fixtures: {routing["negative_test_fixture_records"]}
+- Unclassified non-domain records: {routing["unclassified_non_domain_records"]}
+- Total non-domain records: {routing["non_domain_records"]}
 - Biosimilarity records: {routing["biosimilarity_records"]}
 - Formulation/stability records: {routing["formulation_stability_records"]}
 
@@ -363,9 +367,9 @@ Run automated tests:
 """
 
 
-def run_day3():
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
+def run_day3(output_dir=None):
+    output_dir = Path(output_dir) if output_dir is not None else OUTPUT_DIR
+    output_dir.mkdir(parents=True, exist_ok=True)
     integration = run_integration()
     evidence = load_csv(EVIDENCE_FILE)
     sources = load_csv(SOURCE_FILE)
@@ -399,13 +403,13 @@ def run_day3():
         ),
     }
 
-    (OUTPUT_DIR / "day3_qc_results.json").write_text(
+    (output_dir / "day3_qc_results.json").write_text(
         json.dumps(results, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
 
     write_csv(
-        OUTPUT_DIR / "day3_exceptions.csv",
+        output_dir / "day3_exceptions.csv",
         exceptions,
         [
             "exception_type", "record_id", "source_id",
@@ -414,7 +418,7 @@ def run_day3():
     )
 
     write_csv(
-        OUTPUT_DIR / "day3_provenance.csv",
+        output_dir / "day3_provenance.csv",
         provenance,
         [
             "evidence_id", "source_id", "concept", "evidence_category",
@@ -426,12 +430,12 @@ def run_day3():
         ],
     )
 
-    (OUTPUT_DIR / "DAY_3_QC_REPORT.md").write_text(
+    (output_dir / "DAY_3_QC_REPORT.md").write_text(
         build_report(integration, exceptions, provenance),
         encoding="utf-8",
     )
 
-    (OUTPUT_DIR / "DAY_3_HANDOVER_FOR_AMAN.md").write_text(
+    (output_dir / "DAY_3_HANDOVER_FOR_AMAN.md").write_text(
         build_handover(integration, exceptions, provenance),
         encoding="utf-8",
     )
@@ -441,7 +445,7 @@ def run_day3():
     print("Classifications:", classifications)
     print("Human review required:", results["day3_delivery_metadata"]["human_review_required_count"])
     print("Exceptions:", len(exceptions))
-    print("Output folder:", OUTPUT_DIR)
+    print("Output folder:", output_dir)
 
 
 if __name__ == "__main__":
