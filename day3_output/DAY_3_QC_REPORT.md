@@ -2,7 +2,7 @@
 
 ## Processing summary
 
-- Run timestamp (UTC): 2026-12-24T14:40:13+00:00
+- Run timestamp (UTC): 2026-12-25T10:03:30+00:00
 - Evidence records processed: 8
 - Source records: 7
 - Claim records: 8

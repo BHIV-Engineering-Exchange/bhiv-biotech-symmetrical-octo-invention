@@ -8,9 +8,9 @@
 
 ## 1. Executive status
 
-The Day 1â€“3 technical deliverables for the Pharmaceutical Evidence Quality workstream have been prepared in the review staging folder. The Day 3 evidence-processing output, provenance records, exception report, QC report and handover notes are available.
+The Day 1–3 technical deliverables for the Pharmaceutical Evidence Quality workstream have been prepared in the review staging folder. The Day 3 evidence-processing output, provenance records, exception report, QC report and handover notes are available.
 
-**Individual technical delivery status: COMPLETE â€” READY FOR HANDOVER.**
+**Individual technical delivery status: COMPLETE — READY FOR HANDOVER.**
 
 **Overall integration and acceptance status: OPEN.** Receiving-side ingestion and validation have not been demonstrated; domain review feedback from Sarvesh has not been received; project-owner approval remains pending. No scientific, clinical or regulatory approval is claimed.
 
@@ -45,7 +45,7 @@ The inspected `day3_output/day3_qc_results.json` reports:
 
 EV-008 is explicitly classified as `NEGATIVE_TEST_FIXTURE`. It must remain excluded from positive evidence assertions and must not be used to generate automated causality or safety conclusions.
 
-All nine records require human review. The QC output reports zero records compatible with the experimental QC-engine field requirements. This is a readiness finding: the evidence framework records are literature/research evidence records and do not contain the experimental fields required by the QC Engine. It is not evidence that the literature records are invalid.
+All eight records require human review. The QC output reports zero records compatible with the experimental QC-engine field requirements. This is a readiness finding: the evidence framework records are literature/research evidence records and do not contain the experimental fields required by the QC Engine. It is not evidence that the literature records are invalid.
 
 ## 4. Data integrity and scientific boundaries
 
@@ -67,7 +67,7 @@ A later project regression run was reported by the user as **69 passed** using P
 
 Passing automated tests supports software-functionality claims only. It does not establish live BIQOS interoperability, scientific validity, clinical validity or regulatory acceptance.
 
-## 6. Integration review â€” feedback received from Aman
+## 6. Integration review — feedback received from Aman
 
 Aman's feedback supports the JSON QC output as a versioned and traceable evidence contract for downstream AI/ML consumption, provided consumers retain `schema_name`, `schema_version` and `provenance`. This is not a clinical or regulatory conclusion.
 
@@ -94,7 +94,7 @@ The canonical schema is reported by Aman as version 1.0.0. Do not change it sile
 
 ## 7. Domain review and project approval
 
-- **Sarvesh domain review:** `PENDING â€” REVIEWER FEEDBACK NOT RECEIVED`.
+- **Sarvesh domain review:** `PENDING — REVIEWER FEEDBACK NOT RECEIVED`.
 - **Scientific approval:** Not granted.
 - **Project-owner approval:** Pending.
 - **Downstream research use:** On hold pending appropriate domain review and project-owner approval.
@@ -125,6 +125,6 @@ Scientific/domain acceptance and project-owner approval must be recorded separat
 
 ## 10. Final status statement
 
-The Pharmaceutical Evidence Quality workstream's Day 1â€“3 technical outputs are prepared and ready for handover. The available QC output preserves identifiers and provenance, avoids automatic contradiction resolution and automated scientific conclusions, and explicitly identifies EV-008 as a negative test fixture.
+The Pharmaceutical Evidence Quality workstream's Day 1–3 technical outputs are prepared and ready for handover. The available QC output preserves identifiers and provenance, avoids automatic contradiction resolution and automated scientific conclusions, and explicitly identifies EV-008 as a negative test fixture.
 
 The workstream does **not** claim completed BIQOS production integration, scientific approval, clinical validation or regulatory acceptance. Receiving-side integration, Sarvesh's domain review and project-owner approval remain open.
