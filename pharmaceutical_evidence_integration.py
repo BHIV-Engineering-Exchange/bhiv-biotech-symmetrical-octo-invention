@@ -336,11 +336,45 @@ def run_integration():
         biosimilarity_categories | formulation_stability_categories
     )
 
-    literature_records = [
+    scientific_literature_categories = {
+        "TRADITIONAL_KNOWLEDGE",
+        "SYSTEMATIC_REVIEW",
+        "META_ANALYSIS",
+    }
+
+    methodology_categories = {"METHODOLOGY"}
+    negative_test_categories = {"UNSUPPORTED_CLAIM"}
+
+    scientific_literature_records = [
+        record for record in evidence
+        if str(record.get("evidence_category", "")).strip().upper()
+        in scientific_literature_categories
+    ]
+
+    methodology_records = [
+        record for record in evidence
+        if str(record.get("evidence_category", "")).strip().upper()
+        in methodology_categories
+    ]
+
+    negative_test_records = [
+        record for record in evidence
+        if str(record.get("evidence_category", "")).strip().upper()
+        in negative_test_categories
+    ]
+
+    non_domain_records = [
         record for record in evidence
         if str(record.get("evidence_category", "")).strip().upper()
         not in domain_categories
     ]
+
+    classified_non_domain_count = (
+        len(scientific_literature_records)
+        + len(methodology_records)
+        + len(negative_test_records)
+    )
+
 
     biosimilarity_results = assess_biosimilarity_dataset(
         biosimilarity_records
@@ -401,14 +435,22 @@ def run_integration():
         "formulation_stability_validation": (
             formulation_stability_results
         ),
-
         "evidence_routing": {
-            "literature_records": len(literature_records),
+            "literature_records": len(scientific_literature_records),
+            "literature_only_records": len(scientific_literature_records),
+            "scientific_literature_records": len(
+                scientific_literature_records
+            ),
+            "methodology_records": len(methodology_records),
+            "negative_test_fixture_records": len(negative_test_records),
+            "unclassified_non_domain_records": (
+                len(non_domain_records) - classified_non_domain_count
+            ),
+            "non_domain_records": len(non_domain_records),
             "biosimilarity_records": len(biosimilarity_records),
             "formulation_stability_records": len(
                 formulation_stability_records
             ),
-            "literature_only_records": len(literature_records),
         },
 
         "domain_rule_scope": {
