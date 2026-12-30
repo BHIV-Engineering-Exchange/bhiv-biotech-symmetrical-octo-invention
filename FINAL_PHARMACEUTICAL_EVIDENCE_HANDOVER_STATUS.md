@@ -29,16 +29,16 @@ The inspected `day3_output/day3_qc_results.json` reports:
 
 | Measure | Result |
 |---|---:|
-| Evidence records | 9 |
-| Sources | 8 |
-| Claims | 9 |
-| Contradictions | 4 |
-| Schema-valid records | 8 |
+| Evidence records | 8 |
+| Sources | 7 |
+| Claims | 8 |
+| Contradictions | 3 |
+| Schema-valid records | 7 |
 | Schema-invalid records | 1 |
 | Traceability issues | 0 |
-| Human review required | 9 |
+| Human review required | 8 |
 | Exceptions | 1 |
-| Source-backed literature | 7 |
+| Source-backed literature | 6 |
 | Source-backed methodology | 1 |
 | Negative test fixtures | 1 |
 | Synthetic test record count in Day 3 output | 0 |
