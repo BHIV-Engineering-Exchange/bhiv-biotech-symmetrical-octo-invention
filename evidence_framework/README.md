@@ -1,4 +1,4 @@
-# Pharmaceutical Scientific Evidence Framework
+﻿# Pharmaceutical Scientific Evidence Framework
 
 
 
@@ -55,6 +55,7 @@ The framework organizes scientific information so that researchers can trace cla
 | `contradiction\_register.csv` | Records conflicting evidence and resolution status. |
 
 | `evidence\_schema.json` | Defines the evidence record structure and permitted categories. |
+| `EVIDENCE_DATA_DICTIONARY.md` | Defines evidence fields and contradiction classification rules. |
 
 | `methodology.md` | Describes evidence selection, extraction, classification and quality principles. |
 
@@ -70,13 +71,13 @@ The current registered dataset contains:
 
 
 
-\- 7 source records.
+\- 8 source records.
 
-\- 8 evidence records.
+\- 9 evidence records.
 
-\- 8 claim records.
+\- 9 claim records.
 
-\- 3 contradiction records.
+\- 4 contradiction records.
 
 
 

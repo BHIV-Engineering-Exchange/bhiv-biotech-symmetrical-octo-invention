@@ -146,7 +146,52 @@ This document defines the fields used in the Pharmaceutical Scientific Evidence 
 
 
 
-## 6\. Evidence Category Values
+### 5.1 Contradiction Status Values
+
+
+
+The `contradiction_status` field records how conflicting evidence or an apparent conflict is classified for an evidence or claim record.
+
+
+
+The schema permits the following values:
+
+
+
+| Status | Meaning |
+|---|---|
+| `NO_CONTRADICTION` | No specific material disagreement has been identified for the record. This does not mean that all available evidence agrees. |
+| `OPEN` | A specific disagreement between sources has been identified and remains unresolved. |
+| `PARTIALLY_CONFLICTING` | Sources agree on some aspects but report materially different findings on at least one comparable outcome or research question. Both positions should be identifiable and documented. |
+| `CONTRADICTION_TEST` | A deliberately constructed test record used to evaluate the framework's contradiction-handling process. It is not independent scientific evidence. |
+| `RESOLVED_BY_DOWNGRADE` | An overstated or unsupported claim has been downgraded so that it does not exceed the available evidence. |
+| `RESOLVED_BY_BOUNDARY` | An apparent conflict has been addressed by distinguishing evidence types or research questions. |
+| `UNKNOWN` | The contradiction status has not yet been established. |
+
+
+#### Classification rules
+
+
+
+1. Study heterogeneity, methodological limitations, differences in formulations or low evidence certainty do not, by themselves, establish conflicting findings.
+
+2. `PARTIALLY_CONFLICTING` should only be assigned when materially different findings are identifiable for comparable research questions or outcomes.
+
+3. Where a specific disagreement remains unresolved, it should be documented in the contradiction register and retain an `OPEN` resolution status.
+
+4. Evidence and claim records should link to the relevant contradiction case wherever applicable.
+
+5. The `contradiction_status` field and the contradiction register's `resolution_status` field serve related but different purposes. The former classifies an evidence or claim record; the latter records how a particular contradiction case is being handled.
+
+6. A resolved claim or methodological boundary must not be presented as proof that conflicting clinical findings have disappeared.
+
+
+
+These classifications describe evidence-handling decisions. They do not independently establish clinical efficacy, safety or scientific certainty.
+
+
+
+## 6. Evidence Category Values
 
 
 
@@ -154,7 +199,7 @@ The current evidence schema permits:
 
 
 
-\- TRADITIONAL\_KNOWLEDGE
+\- TRADITIONAL_KNOWLEDGE
 
 \- IN\_VITRO
 
