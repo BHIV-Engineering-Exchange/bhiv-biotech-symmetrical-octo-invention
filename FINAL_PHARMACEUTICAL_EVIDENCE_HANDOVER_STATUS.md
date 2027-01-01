@@ -3,8 +3,8 @@
 **Project:** BHIV Biotech / BIQOS
 **Workstream:** Pharmaceutical Evidence Quality
 **Owner:** Shyamal Jadhav
-**Status date:** 23 December 2026
-**Working copy:** `BHIV_QC_Review_Staging_20261223`
+**Status date:** 1 January 2027
+**Working copy:** `BHIV_QC_Fresh_Test`
 
 ## 1. Executive status
 
@@ -25,7 +25,7 @@ The Day 1–3 technical deliverables for the Pharmaceutical Evidence Quality wor
 
 ## 3. Day 3 processing results
 
-The inspected `day3_output/day3_qc_results.json` reports:
+The historical Day 3 snapshot (`day3_output/day3_qc_results.json`) reports the following baseline counts. These are not the current framework-register counts:
 
 | Measure | Result |
 |---|---:|
@@ -45,7 +45,7 @@ The inspected `day3_output/day3_qc_results.json` reports:
 
 EV-008 is explicitly classified as `NEGATIVE_TEST_FIXTURE`. It must remain excluded from positive evidence assertions and must not be used to generate automated causality or safety conclusions.
 
-All eight records require human review. The QC output reports zero records compatible with the experimental QC-engine field requirements. This is a readiness finding: the evidence framework records are literature/research evidence records and do not contain the experimental fields required by the QC Engine. It is not evidence that the literature records are invalid.
+All eight records in the historical Day 3 snapshot required human review. The QC output reports zero records compatible with the experimental QC-engine field requirements. This is a readiness finding: the evidence framework records are literature/research evidence records and do not contain the experimental fields required by the QC Engine. It is not evidence that the literature records are invalid.
 
 ## 4. Data integrity and scientific boundaries
 
@@ -147,7 +147,11 @@ The following counts describe the current evidence framework registers as review
 - CON-003: `RESOLVED_BY_BOUNDARY`
 - CON-004: `OPEN`
 
-Three contradiction records have documented resolutions. CON-004 remains open because the differences between the 2021 review findings and the 2026 Cochrane review require further scientific/domain assessment; it is not represented as a confirmed direct contradiction or as resolved.
+Three of the four current contradiction records have documented resolutions. CON-004 remains OPEN because the differences across the 2021, 2025 and 2026 reviews require further scientific/domain assessment; it is not represented as a confirmed direct contradiction or as resolved.
+
+### Reconciliation with the historical Day 3 snapshot
+
+The Day 3 output is a historical snapshot, not a live count. Since that snapshot, the framework register has expanded by one source (SRC-008), one evidence record (EV-009), one claim (CLM-009) and one contradiction record (CON-004). Therefore, the current register contains 8 sources, 9 evidence records, 9 claims and 4 contradiction records. EV-008 remains included only as an invalid negative test fixture and must be excluded from positive-evidence exports and assertions. The historical Day 3 counts remain unchanged for audit traceability.
 
 ### Evidence classification boundary
 
@@ -158,7 +162,7 @@ Three contradiction records have documented resolutions. CON-004 remains open be
 
 On 1 January 2027, the project test suite completed with **68 passed**. `git diff --check` reported no whitespace errors, and `evidence_schema.json` parsed successfully.
 
-The current framework register updates were committed as `65e5021` and pushed to the PR #8 feature branch. These checks establish software and documentation consistency only; they do not constitute scientific/domain approval.
+The latest framework update was committed as `35c0322` (`35c03228bb3aff3ad16e3e3b1d6b0e6c077a52e1`) and pushed to the PR #8 feature branch. These checks establish software and documentation consistency only; they do not constitute scientific/domain approval.
 
 ### Acceptance status
 

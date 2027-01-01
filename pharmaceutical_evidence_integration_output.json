@@ -6,8 +6,8 @@
   "record_counts": {
     "evidence": 9,
     "sources": 8,
-    "claims": 8,
-    "contradictions": 3
+    "claims": 9,
+    "contradictions": 4
   },
   "framework_schema_validation": {
     "valid_records": 8,

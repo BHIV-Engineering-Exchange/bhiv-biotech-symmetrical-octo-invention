@@ -136,9 +136,13 @@ def build_provenance(
             "evidence_category": item.get("evidence_category", ""),
             "record_classification": classification,
             "human_review_status": (
-                "REQUIRES_HUMAN_REVIEW"
-                if review_required
-                else "NOT_FLAGGED_BY_READINESS_CHECK"
+                "NOT_APPLICABLE_TEST_FIXTURE"
+                if classification == "NEGATIVE_TEST_FIXTURE"
+                else (
+                    "REQUIRES_HUMAN_REVIEW"
+                    if review_required
+                    else "NOT_FLAGGED_BY_READINESS_CHECK"
+                )
             ),
             "usage_restrictions": usage_restriction(classification),
             "processing_timestamp_utc": processing_timestamp_utc,
@@ -233,7 +237,9 @@ The current dataset is literature-focused. Domain validators perform documentati
 ## Integration gaps
 
 - QC-compatible records: {qc.get("compatible_records", "Not reported")}
-- Records requiring review: {qc.get("records_requiring_review", "Not reported")}
+- Technical QC-readiness flags (includes negative test fixtures): {qc.get("records_requiring_review", "Not reported")}
+- Scientific/source human-review queue: {review_count}
+- Negative test fixtures excluded from scientific review: {classifications.get("NEGATIVE_TEST_FIXTURE", 0)}
 - Experimental QC field completeness is not established by this literature-focused dataset.
 - No experimental biosimilarity or formulation/stability assessment is delivered.
 - No automated contradiction resolution is performed.
@@ -325,7 +331,7 @@ def build_handover(integration, exceptions, provenance):
 
 ## Integration gaps for Aman and AI/ML team
 
-1. All records flagged by the current readiness check must receive human review.
+1. All source-backed records in the scientific/source review queue must receive human review. Technical readiness flags are reported separately and include negative test fixtures.
 2. The current dataset is literature-focused, not an experimental QC dataset.
 3. Experimental QC fields and their accepted formats must be agreed before
    connecting experimental formulation or biosimilarity records.
