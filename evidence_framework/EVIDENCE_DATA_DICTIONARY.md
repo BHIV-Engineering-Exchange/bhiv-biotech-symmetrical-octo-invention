@@ -10,7 +10,7 @@ This document defines the fields used in the Pharmaceutical Scientific Evidence 
 
 
 
-## 2\. Source Register — source\_register.csv
+## 2\. Source Register â€” source\_register.csv
 
 
 
@@ -44,7 +44,7 @@ This document defines the fields used in the Pharmaceutical Scientific Evidence 
 
 
 
-## 3\. Evidence Map — evidence\_map.csv
+## 3\. Evidence Map â€” evidence\_map.csv
 
 
 
@@ -82,7 +82,7 @@ This document defines the fields used in the Pharmaceutical Scientific Evidence 
 
 
 
-## 4\. Claim Traceability — claim\_traceability.csv
+## 4\. Claim Traceability â€” claim\_traceability.csv
 
 
 
@@ -110,7 +110,7 @@ This document defines the fields used in the Pharmaceutical Scientific Evidence 
 
 
 
-## 5\. Contradiction Register — contradiction\_register.csv
+## 5\. Contradiction Register â€” contradiction\_register.csv
 
 
 
@@ -129,6 +129,9 @@ This document defines the fields used in the Pharmaceutical Scientific Evidence 
 | evidence\_id\_b | Second related evidence record. |
 
 | source\_id\_b | Source of the second evidence record. |
+| evidence\_id\_c | Optional third evidence record linked to the comparison. |
+| source\_id\_c | Source identifier corresponding to evidence\_id\_c. |
+| position\_c | Source-specific findings, comparators, outcomes, effect estimates and limitations for the third source; blank when not applicable. |
 
 | conflict\_type | Nature of the disagreement. |
 
@@ -257,11 +260,11 @@ The framework uses the following traceability relationships:
 
 
 
-**Source Register â†’ Evidence Map â†’ Claim Traceability**
+**Source Register Ã¢â€ â€™ Evidence Map Ã¢â€ â€™ Claim Traceability**
 
 
 
-The Contradiction Register links claims and two related evidence/source records.
+The Contradiction Register links claims and two or three related evidence/source records, as applicable.
 
 
 
