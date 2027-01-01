@@ -128,3 +128,38 @@ Scientific/domain acceptance and project-owner approval must be recorded separat
 The Pharmaceutical Evidence Quality workstream's Day 1–3 technical outputs are prepared and ready for handover. The available QC output preserves identifiers and provenance, avoids automatic contradiction resolution and automated scientific conclusions, and explicitly identifies EV-008 as a negative test fixture.
 
 The workstream does **not** claim completed BIQOS production integration, scientific approval, clinical validation or regulatory acceptance. Receiving-side integration, Sarvesh's domain review and project-owner approval remain open.
+
+## 11. Current evidence framework status — 1 January 2027
+
+The following counts describe the current evidence framework registers as reviewed on 1 January 2027. They are separate from the historical Day 3 QC snapshot in Section 3 and do not replace or retrospectively modify that QC output.
+
+| Current register | Records |
+|---|---:|
+| Evidence records | 9 |
+| Source records | 8 |
+| Claim records | 9 |
+| Contradiction records | 4 |
+
+### Current contradiction review
+
+- CON-001: `RESOLVED_BY_BOUNDARY`
+- CON-002: `RESOLVED_BY_DOWNGRADE`
+- CON-003: `RESOLVED_BY_BOUNDARY`
+- CON-004: `OPEN`
+
+Three contradiction records have documented resolutions. CON-004 remains open because the differences between the 2021 review findings and the 2026 Cochrane review require further scientific/domain assessment; it is not represented as a confirmed direct contradiction or as resolved.
+
+### Evidence classification boundary
+
+- EV-008 remains a deliberately constructed unsupported-claim negative test fixture with `INSUFFICIENT` evidence strength. It is not independent scientific evidence and must not support positive clinical assertions.
+- EV-009 is a systematic-review evidence record linked to SRC-008, with evidence strength recorded as `LOW`.
+
+### Latest software verification
+
+On 1 January 2027, the project test suite completed with **68 passed**. `git diff --check` reported no whitespace errors, and `evidence_schema.json` parsed successfully.
+
+The current framework register updates were committed as `65e5021` and pushed to the PR #8 feature branch. These checks establish software and documentation consistency only; they do not constitute scientific/domain approval.
+
+### Acceptance status
+
+Sarvesh's scientific/domain review and approval remain pending. CON-004 remains open pending that review. No clinical, regulatory or project-owner approval is claimed by this update.
