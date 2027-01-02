@@ -162,7 +162,7 @@ The Day 3 JSON and current framework registers both report 8 sources, 9 evidence
 
 On 2 January 2027, the project test suite completed with **68 passed**. `git diff --check` reported no whitespace errors, and `evidence_schema.json` parsed successfully.
 
-The EV-008 integration-classification corrections were committed and pushed in `d34c5d6`. The final handover-status reconciliation was subsequently committed and pushed in `aab05f8` on the PR #8 feature branch. The EV-008 integration-classification and handover-documentation corrections are committed and pushed. Automated validation results are recorded above. These checks establish software and documentation consistency only; they do not constitute clinical or regulatory approval.
+The EV-008 integration-classification corrections were committed and pushed in `d34c5d6`. The final handover-status reconciliation was subsequently committed and pushed in `aab05f8`, followed by the final commit-reference correction in `99afef1`, on the PR #8 feature branch. The EV-008 integration-classification and handover-documentation corrections are committed and pushed. Automated validation results are recorded above. These checks establish software and documentation consistency only; they do not constitute clinical or regulatory approval.
 
 ### Acceptance status
 
