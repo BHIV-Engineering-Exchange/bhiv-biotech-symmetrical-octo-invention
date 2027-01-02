@@ -376,6 +376,13 @@ def run_integration():
     )
 
 
+    # Exclude negative test fixtures from scientific human review.
+    human_review_records = [
+        record for record in evidence
+        if str(record.get("evidence_category", "")).strip().upper()
+        not in negative_test_categories
+    ]
+
     biosimilarity_results = assess_biosimilarity_dataset(
         biosimilarity_records
     )
@@ -412,6 +419,15 @@ def run_integration():
         "traceability": {
             "issue_count": len(traceability_issues),
             "issues": traceability_issues,
+        },
+
+        "scientific_human_review": {
+            "human_review_required_count": len(human_review_records),
+            "excluded_negative_test_fixture_count": len(negative_test_records),
+            "excluded_evidence_ids": [
+                record.get("evidence_id")
+                for record in negative_test_records
+            ],
         },
 
         "qc_engine_compatibility": {

@@ -12,7 +12,7 @@ The Day 1–3 technical deliverables for the Pharmaceutical Evidence Quality wor
 
 **Individual technical delivery status: COMPLETE — READY FOR HANDOVER.**
 
-**Overall integration and acceptance status: OPEN.** Receiving-side ingestion and validation have not been demonstrated; domain review feedback from Sarvesh has not been received; project-owner approval remains pending. No scientific, clinical or regulatory approval is claimed.
+**Overall integration and acceptance status: OPEN.** Technical validation is complete. Sarvesh's scientific/domain review is accepted within the documented scope and limitations, following completion of the two final corrections requested for integration readiness. Receiving-side integration approval and project-owner approval remain pending. No clinical or regulatory approval is claimed.
 
 ## 2. Deliverables completed
 
@@ -94,12 +94,12 @@ The canonical schema is reported by Aman as version 1.0.0. Do not change it sile
 
 ## 7. Domain review and project approval
 
-- **Sarvesh domain review:** `PENDING — REVIEWER FEEDBACK NOT RECEIVED`.
-- **Scientific approval:** Not granted.
-- **Project-owner approval:** Pending.
-- **Downstream research use:** On hold pending appropriate domain review and project-owner approval.
+- **Sarvesh scientific/domain review:** Accepted within the documented scope and limitations. The two requested integration and documentation corrections are now completed locally and validated.
+- **CON-001:** Boundary-based resolution accepted; baseline improvement and placebo-comparative findings are distinguished.
+- **CON-004:** Interim three-source comparison accepted; status remains `OPEN` pending detailed trial-level comparison.
+- **EV-006 / CLM-006, methodology and Evidence Data Dictionary:** Accepted in the scientific/domain review.
 
-No reviewer approval, scientific endorsement or acceptance is inferred from the absence of feedback.
+Scientific/domain review acceptance does not imply clinical, regulatory, receiving-side integration or project-owner approval.
 
 ## 8. Limitations
 
@@ -127,7 +127,7 @@ Scientific/domain acceptance and project-owner approval must be recorded separat
 
 The Pharmaceutical Evidence Quality workstream's Day 1–3 technical outputs are prepared and ready for handover. The available QC output preserves identifiers and provenance, avoids automatic contradiction resolution and automated scientific conclusions, and explicitly identifies EV-008 as a negative test fixture.
 
-The workstream does **not** claim completed BIQOS production integration, scientific approval, clinical validation or regulatory acceptance. Receiving-side integration, Sarvesh's domain review and project-owner approval remain open.
+The workstream does **not** claim completed BIQOS production integration, clinical validation or regulatory acceptance. Sarvesh's scientific/domain review is accepted within the documented scope and limitations; receiving-side integration approval and project-owner approval remain open.
 
 ## 11. Current evidence framework status - 2 January 2027
 
@@ -147,7 +147,7 @@ The following counts describe the current evidence framework registers as review
 - CON-003: `RESOLVED_BY_BOUNDARY`
 - CON-004: `OPEN`
 
-Three of the four current contradiction records have documented resolutions. CON-004 remains OPEN because the differences across the 2021, 2025 and 2026 reviews require further scientific/domain assessment; it is not represented as a confirmed direct contradiction or as resolved.
+Three of the four current contradiction records have documented resolutions. CON-004 remains OPEN because detailed trial-level comparison across the relevant reviews is still required; the interim three-source comparison has been accepted by Sarvesh. It is not represented as a confirmed direct contradiction or as resolved.
 
 ### Reconciliation with the Day 3 output
 
@@ -162,8 +162,13 @@ The Day 3 JSON and current framework registers both report 8 sources, 9 evidence
 
 On 2 January 2027, the project test suite completed with **68 passed**. `git diff --check` reported no whitespace errors, and `evidence_schema.json` parsed successfully.
 
-The latest previously pushed baseline commit is `d0e0349` (`d0e0349c166525306dd6da3366f610a2835dec97`) on the PR #8 feature branch. Additional audit changes made on 2 January 2027 are currently present in the local working copy and have not yet been committed or pushed. These checks establish software and documentation consistency only; they do not constitute scientific/domain approval.
+The latest pushed commit at the time of this documentation update is `425fc06` on the PR #8 feature branch. The EV-008 integration-classification and handover-documentation corrections have been completed and locally validated; commit and push are the remaining repository steps. These checks establish software and documentation consistency only; they do not constitute clinical or regulatory approval.
 
 ### Acceptance status
 
-Sarvesh's scientific/domain review and approval remain pending. CON-004 remains open pending that review. No clinical, regulatory or project-owner approval is claimed by this update.
+1. **Technical validation:** Completed; automated validation and test results are recorded separately.
+2. **Scientific/domain review:** Accepted by Sarvesh within the documented scope and limitations. CON-004 remains `OPEN` pending detailed trial-level comparison.
+3. **Receiving-side integration approval:** Pending commit/push, handover and receiving-side confirmation.
+4. **Project-owner approval:** Pending.
+
+No clinical or regulatory approval is claimed. The two final corrections requested by Sarvesh concern EV-008 integration classification and accurate handover documentation.

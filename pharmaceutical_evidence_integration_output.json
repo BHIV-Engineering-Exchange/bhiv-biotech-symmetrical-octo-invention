@@ -75,6 +75,13 @@
     "issue_count": 0,
     "issues": []
   },
+  "scientific_human_review": {
+    "human_review_required_count": 8,
+    "excluded_negative_test_fixture_count": 1,
+    "excluded_evidence_ids": [
+      "EV-008"
+    ]
+  },
   "qc_engine_compatibility": {
     "compatible_records": 0,
     "records_requiring_review": 9,
