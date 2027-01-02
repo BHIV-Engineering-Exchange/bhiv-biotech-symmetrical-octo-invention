@@ -2,7 +2,7 @@
 
 ## Processing summary
 
-- Run timestamp (UTC): 2027-01-01T10:35:07+00:00
+- Run timestamp (UTC): 2027-01-02T06:42:49+00:00
 - Evidence records processed: 9
 - Source records: 8
 - Claim records: 9
@@ -37,7 +37,7 @@ The current dataset is literature-focused. Domain validators perform documentati
 - Methodology records: 1
 - Negative test fixtures: 1
 - Unclassified non-domain records: 0
-- Total non-domain records: 9
+- Records outside experimental biosimilarity/formulation-stability domains (literature, methodology, and test fixtures): 9
 - Biosimilarity records: 0
 - Formulation/stability records: 0
 

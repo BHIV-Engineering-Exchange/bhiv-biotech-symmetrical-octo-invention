@@ -320,6 +320,8 @@ Possible explanations for differences include:
 - Different inclusion criteria
 - Different evidence-certainty approaches
 
+These factors may help explain differences between sources, but they do not independently establish a scientific contradiction. A contradiction requires materially different findings on sufficiently comparable research questions or outcomes, as defined below.
+
 If a contradiction cannot be responsibly resolved, its status remains:
 
 `OPEN`

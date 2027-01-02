@@ -324,6 +324,7 @@
     "negative_test_fixture_records": 1,
     "unclassified_non_domain_records": 0,
     "non_domain_records": 9,
+    "non_domain_records_scope": "Records outside experimental biosimilarity/formulation-stability domains; includes scientific literature, methodology, and negative test fixtures.",
     "biosimilarity_records": 0,
     "formulation_stability_records": 0
   },
@@ -340,7 +341,7 @@
     "contradictions_automatically_resolved": false
   },
   "day3_delivery_metadata": {
-    "processing_timestamp_utc": "2027-01-01T10:35:07+00:00",
+    "processing_timestamp_utc": "2027-01-02T06:42:49+00:00",
     "record_classification_counts": {
       "SOURCE_BACKED_LITERATURE": 7,
       "SOURCE_BACKED_METHODOLOGY": 1,

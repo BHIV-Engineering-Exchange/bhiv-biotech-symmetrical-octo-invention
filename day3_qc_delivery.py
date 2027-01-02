@@ -230,7 +230,7 @@ The current dataset is literature-focused. Domain validators perform documentati
 - Methodology records: {routing["methodology_records"]}
 - Negative test fixtures: {routing["negative_test_fixture_records"]}
 - Unclassified non-domain records: {routing["unclassified_non_domain_records"]}
-- Total non-domain records: {routing["non_domain_records"]}
+- Records outside experimental biosimilarity/formulation-stability domains (literature, methodology, and test fixtures): {routing["non_domain_records"]}
 - Biosimilarity records: {routing["biosimilarity_records"]}
 - Formulation/stability records: {routing["formulation_stability_records"]}
 

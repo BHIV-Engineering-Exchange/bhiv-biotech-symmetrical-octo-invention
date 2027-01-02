@@ -3,7 +3,7 @@
 **Project:** BHIV Biotech / BIQOS
 **Workstream:** Pharmaceutical Evidence Quality
 **Owner:** Shyamal Jadhav
-**Status date:** 1 January 2027
+**Status date:** 2 January 2027
 **Working copy:** `BHIV_QC_Fresh_Test`
 
 ## 1. Executive status
@@ -25,27 +25,27 @@ The Day 1–3 technical deliverables for the Pharmaceutical Evidence Quality wor
 
 ## 3. Day 3 processing results
 
-The historical Day 3 snapshot (`day3_output/day3_qc_results.json`) reports the following baseline counts. These are not the current framework-register counts:
+The current Day 3 QC output (`day3_output/day3_qc_results.json`), generated on 2 January 2027, reports the following counts. These match the current framework-register counts:
 
 | Measure | Result |
 |---|---:|
-| Evidence records | 8 |
-| Sources | 7 |
-| Claims | 8 |
-| Contradictions | 3 |
-| Schema-valid records | 7 |
+| Evidence records | 9 |
+| Sources | 8 |
+| Claims | 9 |
+| Contradictions | 4 |
+| Schema-valid records | 8 |
 | Schema-invalid records | 1 |
 | Traceability issues | 0 |
 | Human review required | 8 |
 | Exceptions | 1 |
-| Source-backed literature | 6 |
+| Source-backed literature | 7 |
 | Source-backed methodology | 1 |
 | Negative test fixtures | 1 |
 | Synthetic test record count in Day 3 output | 0 |
 
 EV-008 is explicitly classified as `NEGATIVE_TEST_FIXTURE`. It must remain excluded from positive evidence assertions and must not be used to generate automated causality or safety conclusions.
 
-All eight records in the historical Day 3 snapshot required human review. The QC output reports zero records compatible with the experimental QC-engine field requirements. This is a readiness finding: the evidence framework records are literature/research evidence records and do not contain the experimental fields required by the QC Engine. It is not evidence that the literature records are invalid.
+Eight source-backed records in the current Day 3 output require human review; EV-008 is excluded because it is an intentional negative test fixture. The QC output reports zero records compatible with the experimental QC-engine field requirements. This is a readiness finding: the evidence framework records are literature/research evidence records and do not contain the experimental fields required by the QC Engine. It is not evidence that the literature records are invalid.
 
 ## 4. Data integrity and scientific boundaries
 
@@ -129,9 +129,9 @@ The Pharmaceutical Evidence Quality workstream's Day 1–3 technical outputs are
 
 The workstream does **not** claim completed BIQOS production integration, scientific approval, clinical validation or regulatory acceptance. Receiving-side integration, Sarvesh's domain review and project-owner approval remain open.
 
-## 11. Current evidence framework status — 1 January 2027
+## 11. Current evidence framework status - 2 January 2027
 
-The following counts describe the current evidence framework registers as reviewed on 1 January 2027. They are separate from the historical Day 3 QC snapshot in Section 3 and do not replace or retrospectively modify that QC output.
+The following counts describe the current evidence framework registers as reviewed on 2 January 2027. They reconcile with the current Day 3 QC output in Section 3.
 
 | Current register | Records |
 |---|---:|
@@ -149,9 +149,9 @@ The following counts describe the current evidence framework registers as review
 
 Three of the four current contradiction records have documented resolutions. CON-004 remains OPEN because the differences across the 2021, 2025 and 2026 reviews require further scientific/domain assessment; it is not represented as a confirmed direct contradiction or as resolved.
 
-### Reconciliation with the historical Day 3 snapshot
+### Reconciliation with the Day 3 output
 
-The Day 3 output is a historical snapshot, not a live count. Since that snapshot, the framework register has expanded by one source (SRC-008), one evidence record (EV-009), one claim (CLM-009) and one contradiction record (CON-004). Therefore, the current register contains 8 sources, 9 evidence records, 9 claims and 4 contradiction records. EV-008 remains included only as an invalid negative test fixture and must be excluded from positive-evidence exports and assertions. The historical Day 3 counts remain unchanged for audit traceability.
+The Day 3 JSON and current framework registers both report 8 sources, 9 evidence records, 9 claims and 4 contradiction records. The Day 3 output classifies 7 records as source-backed literature, 1 as source-backed methodology and 1 as a negative test fixture. EV-008 remains excluded from positive-evidence exports and assertions.
 
 ### Evidence classification boundary
 
@@ -160,9 +160,9 @@ The Day 3 output is a historical snapshot, not a live count. Since that snapshot
 
 ### Latest software verification
 
-On 1 January 2027, the project test suite completed with **68 passed**. `git diff --check` reported no whitespace errors, and `evidence_schema.json` parsed successfully.
+On 2 January 2027, the project test suite completed with **68 passed**. `git diff --check` reported no whitespace errors, and `evidence_schema.json` parsed successfully.
 
-The latest framework update was committed as `35c0322` (`35c03228bb3aff3ad16e3e3b1d6b0e6c077a52e1`) and pushed to the PR #8 feature branch. These checks establish software and documentation consistency only; they do not constitute scientific/domain approval.
+The latest previously pushed baseline commit is `d0e0349` (`d0e0349c166525306dd6da3366f610a2835dec97`) on the PR #8 feature branch. Additional audit changes made on 2 January 2027 are currently present in the local working copy and have not yet been committed or pushed. These checks establish software and documentation consistency only; they do not constitute scientific/domain approval.
 
 ### Acceptance status
 

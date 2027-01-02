@@ -447,6 +447,11 @@ def run_integration():
                 len(non_domain_records) - classified_non_domain_count
             ),
             "non_domain_records": len(non_domain_records),
+            "non_domain_records_scope": (
+                "Records outside experimental biosimilarity/formulation-stability "
+                "domains; includes scientific literature, methodology, and "
+                "negative test fixtures."
+            ),
             "biosimilarity_records": len(biosimilarity_records),
             "formulation_stability_records": len(
                 formulation_stability_records
