@@ -2,12 +2,12 @@
 
 ## Processing summary
 
-- Run timestamp (UTC): 2026-12-25T10:03:30+00:00
-- Evidence records processed: 8
-- Source records: 7
-- Claim records: 8
-- Contradiction records: 3
-- Framework schema valid: 7
+- Run timestamp (UTC): 2027-01-02T06:42:49+00:00
+- Evidence records processed: 9
+- Source records: 8
+- Claim records: 9
+- Contradiction records: 4
+- Framework schema valid: 8
 - Framework schema invalid: 1
 - Traceability issues: 0
 - Records requiring human review: 8
@@ -16,7 +16,7 @@
 ## Record classification
 
 - NEGATIVE_TEST_FIXTURE: 1
-- SOURCE_BACKED_LITERATURE: 6
+- SOURCE_BACKED_LITERATURE: 7
 - SOURCE_BACKED_METHODOLOGY: 1
 
 - Synthetic/test records identified: 0
@@ -33,18 +33,20 @@ The current dataset is literature-focused. Domain validators perform documentati
 
 ## Evidence routing
 
-- Scientific literature records: 6
+- Scientific literature records: 7
 - Methodology records: 1
 - Negative test fixtures: 1
 - Unclassified non-domain records: 0
-- Total non-domain records: 8
+- Records outside experimental biosimilarity/formulation-stability domains (literature, methodology, and test fixtures): 9
 - Biosimilarity records: 0
 - Formulation/stability records: 0
 
 ## Integration gaps
 
 - QC-compatible records: 0
-- Records requiring review: 8
+- Technical QC-readiness flags (includes negative test fixtures): 9
+- Scientific/source human-review queue: 8
+- Negative test fixtures excluded from scientific review: 1
 - Experimental QC field completeness is not established by this literature-focused dataset.
 - No experimental biosimilarity or formulation/stability assessment is delivered.
 - No automated contradiction resolution is performed.

@@ -11,9 +11,9 @@
 
 ## Current run
 
-- Evidence records: 8
-- Sources: 7
-- Schema-valid records: 7
+- Evidence records: 9
+- Sources: 8
+- Schema-valid records: 8
 - Schema-invalid records: 1
 - Traceability issues: 0
 - Exceptions exported: 1
@@ -22,7 +22,7 @@
 ## Record classification
 
 - NEGATIVE_TEST_FIXTURE: 1
-- SOURCE_BACKED_LITERATURE: 6
+- SOURCE_BACKED_LITERATURE: 7
 - SOURCE_BACKED_METHODOLOGY: 1
 
 ## Input contract
@@ -42,7 +42,7 @@
 
 ## Integration gaps for Aman and AI/ML team
 
-1. All records flagged by the current readiness check must receive human review.
+1. All source-backed records in the scientific/source review queue must receive human review. Technical readiness flags are reported separately and include negative test fixtures.
 2. The current dataset is literature-focused, not an experimental QC dataset.
 3. Experimental QC fields and their accepted formats must be agreed before
    connecting experimental formulation or biosimilarity records.

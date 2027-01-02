@@ -3,8 +3,8 @@
 **Project:** BHIV Biotech / BIQOS
 **Workstream:** Pharmaceutical Evidence Quality
 **Owner:** Shyamal Jadhav
-**Status date:** 23 December 2026
-**Working copy:** `BHIV_QC_Review_Staging_20261223`
+**Status date:** 2 January 2027
+**Working copy:** `BHIV_QC_Fresh_Test`
 
 ## 1. Executive status
 
@@ -12,7 +12,7 @@ The Day 1–3 technical deliverables for the Pharmaceutical Evidence Quality wor
 
 **Individual technical delivery status: COMPLETE — READY FOR HANDOVER.**
 
-**Overall integration and acceptance status: OPEN.** Receiving-side ingestion and validation have not been demonstrated; domain review feedback from Sarvesh has not been received; project-owner approval remains pending. No scientific, clinical or regulatory approval is claimed.
+**Overall integration and acceptance status: OPEN.** Technical validation is complete. Sarvesh's scientific/domain review is accepted within the documented scope and limitations, following completion of the two final corrections requested for integration readiness. Receiving-side integration approval and project-owner approval remain pending. No clinical or regulatory approval is claimed.
 
 ## 2. Deliverables completed
 
@@ -25,7 +25,7 @@ The Day 1–3 technical deliverables for the Pharmaceutical Evidence Quality wor
 
 ## 3. Day 3 processing results
 
-The inspected `day3_output/day3_qc_results.json` reports:
+The current Day 3 QC output (`day3_output/day3_qc_results.json`), generated on 2 January 2027, reports the following counts. These match the current framework-register counts:
 
 | Measure | Result |
 |---|---:|
@@ -36,7 +36,7 @@ The inspected `day3_output/day3_qc_results.json` reports:
 | Schema-valid records | 8 |
 | Schema-invalid records | 1 |
 | Traceability issues | 0 |
-| Human review required | 9 |
+| Human review required | 8 |
 | Exceptions | 1 |
 | Source-backed literature | 7 |
 | Source-backed methodology | 1 |
@@ -45,7 +45,7 @@ The inspected `day3_output/day3_qc_results.json` reports:
 
 EV-008 is explicitly classified as `NEGATIVE_TEST_FIXTURE`. It must remain excluded from positive evidence assertions and must not be used to generate automated causality or safety conclusions.
 
-All eight records require human review. The QC output reports zero records compatible with the experimental QC-engine field requirements. This is a readiness finding: the evidence framework records are literature/research evidence records and do not contain the experimental fields required by the QC Engine. It is not evidence that the literature records are invalid.
+Eight source-backed records in the current Day 3 output require human review; EV-008 is excluded because it is an intentional negative test fixture. The QC output reports zero records compatible with the experimental QC-engine field requirements. This is a readiness finding: the evidence framework records are literature/research evidence records and do not contain the experimental fields required by the QC Engine. It is not evidence that the literature records are invalid.
 
 ## 4. Data integrity and scientific boundaries
 
@@ -94,12 +94,12 @@ The canonical schema is reported by Aman as version 1.0.0. Do not change it sile
 
 ## 7. Domain review and project approval
 
-- **Sarvesh domain review:** `PENDING — REVIEWER FEEDBACK NOT RECEIVED`.
-- **Scientific approval:** Not granted.
-- **Project-owner approval:** Pending.
-- **Downstream research use:** On hold pending appropriate domain review and project-owner approval.
+- **Sarvesh scientific/domain review:** Accepted within the documented scope and limitations. The two requested integration and documentation corrections are now completed locally and validated.
+- **CON-001:** Boundary-based resolution accepted; baseline improvement and placebo-comparative findings are distinguished.
+- **CON-004:** Interim three-source comparison accepted; status remains `OPEN` pending detailed trial-level comparison.
+- **EV-006 / CLM-006, methodology and Evidence Data Dictionary:** Accepted in the scientific/domain review.
 
-No reviewer approval, scientific endorsement or acceptance is inferred from the absence of feedback.
+Scientific/domain review acceptance does not imply clinical, regulatory, receiving-side integration or project-owner approval.
 
 ## 8. Limitations
 
@@ -127,4 +127,48 @@ Scientific/domain acceptance and project-owner approval must be recorded separat
 
 The Pharmaceutical Evidence Quality workstream's Day 1–3 technical outputs are prepared and ready for handover. The available QC output preserves identifiers and provenance, avoids automatic contradiction resolution and automated scientific conclusions, and explicitly identifies EV-008 as a negative test fixture.
 
-The workstream does **not** claim completed BIQOS production integration, scientific approval, clinical validation or regulatory acceptance. Receiving-side integration, Sarvesh's domain review and project-owner approval remain open.
+The workstream does **not** claim completed BIQOS production integration, clinical validation or regulatory acceptance. Sarvesh's scientific/domain review is accepted within the documented scope and limitations; receiving-side integration approval and project-owner approval remain open.
+
+## 11. Current evidence framework status - 2 January 2027
+
+The following counts describe the current evidence framework registers as reviewed on 2 January 2027. They reconcile with the current Day 3 QC output in Section 3.
+
+| Current register | Records |
+|---|---:|
+| Evidence records | 9 |
+| Source records | 8 |
+| Claim records | 9 |
+| Contradiction records | 4 |
+
+### Current contradiction review
+
+- CON-001: `RESOLVED_BY_BOUNDARY`
+- CON-002: `RESOLVED_BY_DOWNGRADE`
+- CON-003: `RESOLVED_BY_BOUNDARY`
+- CON-004: `OPEN`
+
+Three of the four current contradiction records have documented resolutions. CON-004 remains OPEN because detailed trial-level comparison across the relevant reviews is still required; the interim three-source comparison has been accepted by Sarvesh. It is not represented as a confirmed direct contradiction or as resolved.
+
+### Reconciliation with the Day 3 output
+
+The Day 3 JSON and current framework registers both report 8 sources, 9 evidence records, 9 claims and 4 contradiction records. The Day 3 output classifies 7 records as source-backed literature, 1 as source-backed methodology and 1 as a negative test fixture. EV-008 remains excluded from positive-evidence exports and assertions.
+
+### Evidence classification boundary
+
+- EV-008 remains a deliberately constructed unsupported-claim negative test fixture with `INSUFFICIENT` evidence strength. It is not independent scientific evidence and must not support positive clinical assertions.
+- EV-009 is a systematic-review evidence record linked to SRC-008, with evidence strength recorded as `LOW`.
+
+### Latest software verification
+
+On 2 January 2027, the project test suite completed with **68 passed**. `git diff --check` reported no whitespace errors, and `evidence_schema.json` parsed successfully.
+
+The EV-008 integration-classification corrections were committed and pushed in `d34c5d6`. The final handover-status reconciliation was subsequently committed and pushed in `aab05f8`, followed by the final commit-reference correction in `99afef1`, on the PR #8 feature branch. The EV-008 integration-classification and handover-documentation corrections are committed and pushed. Automated validation results are recorded above. These checks establish software and documentation consistency only; they do not constitute clinical or regulatory approval.
+
+### Acceptance status
+
+1. **Technical validation:** Completed; automated validation and test results are recorded separately.
+2. **Scientific/domain review:** Accepted by Sarvesh within the documented scope and limitations. CON-004 remains `OPEN` pending detailed trial-level comparison.
+3. **Receiving-side integration approval:** Pending handover and receiving-side confirmation.
+4. **Project-owner approval:** Pending.
+
+No clinical or regulatory approval is claimed. The two final corrections requested by Sarvesh concern EV-008 integration classification and accurate handover documentation.

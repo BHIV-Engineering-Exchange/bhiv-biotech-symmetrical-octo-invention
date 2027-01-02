@@ -86,14 +86,18 @@ def test_provenance_has_valid_processing_timestamps():
 def test_provenance_contains_human_review_and_restrictions():
     provenance = get_provenance()
 
-    assert all(
-        row["human_review_status"] == "REQUIRES_HUMAN_REVIEW"
-        for row in provenance
-    )
-
     negative_record = next(
         row for row in provenance if row["evidence_id"] == "EV-008"
     )
+    scientific_records = [
+        row for row in provenance if row["evidence_id"] != "EV-008"
+    ]
+
+    assert all(
+        row["human_review_status"] == "REQUIRES_HUMAN_REVIEW"
+        for row in scientific_records
+    )
+    assert negative_record["human_review_status"] == "NOT_APPLICABLE_TEST_FIXTURE"
     assert "testing only" in negative_record["usage_restrictions"].lower()
 
 

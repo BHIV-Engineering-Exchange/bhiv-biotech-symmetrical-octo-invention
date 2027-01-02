@@ -125,7 +125,7 @@ The contradiction register preserves conflicting or boundary conditions rather t
 
 Example:
 
-`CON-001 | CLM-002 | OPEN`
+`CON-001 | CLM-002 | RESOLVED_BY_BOUNDARY`
 
 Example of a downgraded unsupported claim:
 
@@ -141,9 +141,9 @@ The sample implementation was executed successfully.
 
 Observed runtime results included:
 
-- 8 evidence records loaded.
-- 8 claim records loaded.
-- 3 contradiction records loaded.
+- 9 evidence records loaded.
+- 9 claim records loaded.
+- 4 contradiction records loaded.
 - Valid evidence search successfully returned EV-004.
 - Invalid evidence search for EV-999 returned "Evidence record not found."
 - EV-008 was identified as insufficient evidence.

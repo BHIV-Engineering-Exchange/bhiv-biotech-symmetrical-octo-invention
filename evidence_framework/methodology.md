@@ -320,10 +320,34 @@ Possible explanations for differences include:
 - Different inclusion criteria
 - Different evidence-certainty approaches
 
+These factors may help explain differences between sources, but they do not independently establish a scientific contradiction. A contradiction requires materially different findings on sufficiently comparable research questions or outcomes, as defined below.
+
 If a contradiction cannot be responsibly resolved, its status remains:
 
 `OPEN`
 
+### Criteria for Identifying Scientific Contradictions
+
+A scientific contradiction should be recorded when two or more sources report materially different findings concerning sufficiently comparable research questions or outcomes.
+
+Before assigning `PARTIALLY_CONFLICTING`, reviewers should consider:
+
+- Whether the populations or models are sufficiently comparable.
+- Whether the interventions, formulations and comparators are sufficiently comparable.
+- Whether the outcomes and measurement approaches are comparable.
+- Whether the reported findings materially differ.
+- Whether the position of each source can be documented.
+
+The following factors do not independently establish a scientific contradiction:
+
+- Statistical heterogeneity.
+- Differences in study quality or risk of bias.
+- Differences in evidence-certainty ratings.
+- Differences in formulations, populations or study methods without demonstrably conflicting findings.
+
+Where the available source information is insufficient to establish whether findings conflict, the classification should remain `UNKNOWN` pending verification.
+
+A record classified as `PARTIALLY_CONFLICTING` should be linked to the relevant contradiction-register case. The register must document both source positions and the nature of the disagreement.
 ---
 
 ## 13. Unsupported Claims

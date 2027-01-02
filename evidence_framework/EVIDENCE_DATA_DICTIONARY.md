@@ -10,7 +10,7 @@ This document defines the fields used in the Pharmaceutical Scientific Evidence 
 
 
 
-## 2\. Source Register — source\_register.csv
+## 2\. Source Register â€” source\_register.csv
 
 
 
@@ -44,7 +44,7 @@ This document defines the fields used in the Pharmaceutical Scientific Evidence 
 
 
 
-## 3\. Evidence Map — evidence\_map.csv
+## 3\. Evidence Map â€” evidence\_map.csv
 
 
 
@@ -82,7 +82,7 @@ This document defines the fields used in the Pharmaceutical Scientific Evidence 
 
 
 
-## 4\. Claim Traceability — claim\_traceability.csv
+## 4\. Claim Traceability â€” claim\_traceability.csv
 
 
 
@@ -110,7 +110,7 @@ This document defines the fields used in the Pharmaceutical Scientific Evidence 
 
 
 
-## 5\. Contradiction Register — contradiction\_register.csv
+## 5\. Contradiction Register â€” contradiction\_register.csv
 
 
 
@@ -129,6 +129,9 @@ This document defines the fields used in the Pharmaceutical Scientific Evidence 
 | evidence\_id\_b | Second related evidence record. |
 
 | source\_id\_b | Source of the second evidence record. |
+| evidence\_id\_c | Optional third evidence record linked to the comparison. |
+| source\_id\_c | Source identifier corresponding to evidence\_id\_c. |
+| position\_c | Source-specific findings, comparators, outcomes, effect estimates and limitations for the third source; blank when not applicable. |
 
 | conflict\_type | Nature of the disagreement. |
 
@@ -146,7 +149,52 @@ This document defines the fields used in the Pharmaceutical Scientific Evidence 
 
 
 
-## 6\. Evidence Category Values
+### 5.1 Contradiction Status Values
+
+
+
+The `contradiction_status` field records how conflicting evidence or an apparent conflict is classified for an evidence or claim record.
+
+
+
+The schema permits the following values:
+
+
+
+| Status | Meaning |
+|---|---|
+| `NO_CONTRADICTION` | No specific material disagreement has been identified for the record. This does not mean that all available evidence agrees. |
+| `OPEN` | A specific disagreement between sources has been identified and remains unresolved. |
+| `PARTIALLY_CONFLICTING` | Sources agree on some aspects but report materially different findings on at least one comparable outcome or research question. Both positions should be identifiable and documented. |
+| `CONTRADICTION_TEST` | A deliberately constructed test record used to evaluate the framework's contradiction-handling process. It is not independent scientific evidence. |
+| `RESOLVED_BY_DOWNGRADE` | An overstated or unsupported claim has been downgraded so that it does not exceed the available evidence. |
+| `RESOLVED_BY_BOUNDARY` | An apparent conflict has been addressed by distinguishing evidence types or research questions. |
+| `UNKNOWN` | The contradiction status has not yet been established. |
+
+
+#### Classification rules
+
+
+
+1. Study heterogeneity, methodological limitations, differences in formulations or low evidence certainty do not, by themselves, establish conflicting findings.
+
+2. `PARTIALLY_CONFLICTING` should only be assigned when materially different findings are identifiable for comparable research questions or outcomes.
+
+3. Where a specific disagreement remains unresolved, it should be documented in the contradiction register and retain an `OPEN` resolution status.
+
+4. Evidence and claim records should link to the relevant contradiction case wherever applicable.
+
+5. The `contradiction_status` field and the contradiction register's `resolution_status` field serve related but different purposes. The former classifies an evidence or claim record; the latter records how a particular contradiction case is being handled.
+
+6. A resolved claim or methodological boundary must not be presented as proof that conflicting clinical findings have disappeared.
+
+
+
+These classifications describe evidence-handling decisions. They do not independently establish clinical efficacy, safety or scientific certainty.
+
+
+
+## 6. Evidence Category Values
 
 
 
@@ -154,7 +202,7 @@ The current evidence schema permits:
 
 
 
-\- TRADITIONAL\_KNOWLEDGE
+\- TRADITIONAL_KNOWLEDGE
 
 \- IN\_VITRO
 
@@ -212,11 +260,11 @@ The framework uses the following traceability relationships:
 
 
 
-**Source Register â†’ Evidence Map â†’ Claim Traceability**
+**Source Register Ã¢â€ â€™ Evidence Map Ã¢â€ â€™ Claim Traceability**
 
 
 
-The Contradiction Register links claims and two related evidence/source records.
+The Contradiction Register links claims and two or three related evidence/source records, as applicable.
 
 
 
