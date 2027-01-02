@@ -162,13 +162,13 @@ The Day 3 JSON and current framework registers both report 8 sources, 9 evidence
 
 On 2 January 2027, the project test suite completed with **68 passed**. `git diff --check` reported no whitespace errors, and `evidence_schema.json` parsed successfully.
 
-The latest pushed commit at the time of this documentation update is `425fc06` on the PR #8 feature branch. The EV-008 integration-classification and handover-documentation corrections have been completed and locally validated; commit and push are the remaining repository steps. These checks establish software and documentation consistency only; they do not constitute clinical or regulatory approval.
+The latest pushed commit is `d34c5d6` on the PR #8 feature branch. The EV-008 integration-classification and handover-documentation corrections are committed and pushed. Automated validation results are recorded above. These checks establish software and documentation consistency only; they do not constitute clinical or regulatory approval.
 
 ### Acceptance status
 
 1. **Technical validation:** Completed; automated validation and test results are recorded separately.
 2. **Scientific/domain review:** Accepted by Sarvesh within the documented scope and limitations. CON-004 remains `OPEN` pending detailed trial-level comparison.
-3. **Receiving-side integration approval:** Pending commit/push, handover and receiving-side confirmation.
+3. **Receiving-side integration approval:** Pending handover and receiving-side confirmation.
 4. **Project-owner approval:** Pending.
 
 No clinical or regulatory approval is claimed. The two final corrections requested by Sarvesh concern EV-008 integration classification and accurate handover documentation.
